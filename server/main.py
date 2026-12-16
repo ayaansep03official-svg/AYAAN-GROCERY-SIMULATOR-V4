@@ -8,10 +8,14 @@ from sqlalchemy.orm import Session
 from .database import Base, engine, get_db
 from .models import Inventory, LoginSession, Player
 from .security import hash_password, verify_password, new_session_token, hash_token
+from .v5 import router as v5_router
+from .v6 import router as v6_router
 
 Base.metadata.create_all(bind=engine)
 app = FastAPI(title="Ayaan Grocery Simulator API", version="4.0.0")
 bearer = HTTPBearer(auto_error=False)
+app.include_router(v5_router)
+app.include_router(v6_router)
 
 ITEMS = {
     "water": {"buy": 15, "sell": 22},
