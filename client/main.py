@@ -70,7 +70,7 @@ def show_leaderboard():
 def game_loop():
     while True:
         print("\n===== GROCERY SHOP SIMULATOR V4 =====")
-        print("1. My shop / inventory\n2. Market price list\n3. Buy stock\n4. Sell to customers\n5. Global leaderboard\n6. Logout and exit")
+        print("1. My shop / inventory\n2. Market price list\n3. Buy stock\n4. Sell manually\n5. Global leaderboard\n6. Customer rush (V5)\n7. Logout and exit")
         choice = input("Choose: ").strip()
         if choice == "1": show_player()
         elif choice == "2": show_shop()
@@ -78,6 +78,15 @@ def game_loop():
         elif choice == "4": trade("sell")
         elif choice == "5": show_leaderboard()
         elif choice == "6":
+            result = api("POST", "/v5/customers/visit-many?count=5")
+            if result:
+                for event in result["events"]:
+                    if event["event"] == "sale":
+                        print("Customer bought", event["quantity"], event["item"], "| Profit Tk", event["profit"])
+                    else:
+                        print(event["message"])
+                print("Money: Tk", result["player_money"], "| Total profit: Tk", result["total_profit"])
+        elif choice == "7":
             api("POST", "/logout")
             print("Logged out. See you next time!")
             break
