@@ -66,6 +66,9 @@ def customer_rush(
         available = db.scalars(
             select(Inventory).where(Inventory.player_id == player.id, Inventory.quantity > 0)
         ).all()
+        # Filter current in-memory quantities too: earlier customers in this
+        # same rush may already have emptied a product's stock.
+        available = [item for item in available if item.quantity > 0]
         if not available:
             events.append({"event": "customer_left", "message": "Customer left: no stock."})
             continue
