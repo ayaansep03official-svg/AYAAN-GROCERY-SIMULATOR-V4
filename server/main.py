@@ -12,7 +12,7 @@ from .v5 import router as v5_router
 from .v6 import router as v6_router
 
 Base.metadata.create_all(bind=engine)
-app = FastAPI(title="Ayaan Grocery Simulator API", version="4.0.0")
+app = FastAPI(title="Ayaan Grocery Simulator API", version="6.0.0")
 bearer = HTTPBearer(auto_error=False)
 app.include_router(v5_router)
 app.include_router(v6_router)
@@ -66,7 +66,7 @@ def player_summary(player: Player) -> dict:
 
 @app.get("/")
 def home():
-    return {"game": "AYAAN GROCERY SIMULATOR V4", "status": "online", "docs": "/docs"}
+    return {"game": "AYAAN GROCERY SIMULATOR V4-V6", "status": "online", "docs": "/docs"}
 
 @app.get("/health")
 def health():
